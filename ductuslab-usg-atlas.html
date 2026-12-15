@@ -1347,7 +1347,7 @@ var UA = { ver: '1.0' };
     [].forEach.call(document.querySelectorAll('#modeSeg button'), function (b) { b.onclick = function () { UI.mode = b.dataset.m; [].forEach.call(document.querySelectorAll('#modeSeg button'), function (q) { q.classList.toggle('on', q === b); }); buildCaseSel(); if (UI.mode === 'exam' && UI.caseId === 'FREE') toast('Sınav modu: vaka seçicide yalnız başvuru kliniği yazar; tanı jüriden sonra açılır.', ''); loadCase(UI.caseId, true); }; });
     $('caseSel').onchange = function () { loadCase($('caseSel').value); };
     $('sexBtn').onclick = function () { UI.female = !UI.female; loadCase('FREE', true); };
-    $('homeBtn').onclick = function () { if (inSuite()) window.parent.DuctusSuite.openPortal(); else location.href = 'index.html'; };
+    $('homeBtn').onclick = function () { if (inSuite()) window.parent.DuctusSuite.openPortal(); else location.href = 'ductussim.html#moduller'; };
     window.addEventListener('resize', resize); if (window.ResizeObserver) { var ro = new ResizeObserver(function () { resize(); }); ro.observe($('scanWrap')); ro.observe($('lstage')); }
     window.addEventListener('message', function (e) { var d = e.data; if (!d || !d.ductus) return; if (d.type === 'suite:pause' || d.type === 'suite:module:deactivate') stop(); else if (d.type === 'suite:resume' || d.type === 'suite:module:activate') start(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') $('ovl').classList.remove('open'); });

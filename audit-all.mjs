@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // DuctusLab Platform QA — audit-all.mjs
-// 25 sayfa (22 modül + 2 portal + vaka zinciri) × 8 kapı → audit-summary.json
+// 27 sayfa (giriş kapısı + DuctusPlay + 22 modül + 2 portal + vaka zinciri) × 8 kapı → audit-summary.json
 // Kullanım: node audit-all.mjs   (THREE_LOCAL=/path/three.module.js ile headless üç.js yerelden servis edilir)
 import { createRequire } from 'module';
 import http from 'http';
@@ -12,7 +12,7 @@ const { chromium } = require('playwright');
 const ROOT = dirname(fileURLToPath(import.meta.url));
 
 const PAGES = [
-  'index.html', 'ductuslab-suite.html', 'ductuslab-case-chain.html',
+  'index.html', 'ductusplay.html', 'ductussim.html', 'ductuslab-suite.html', 'ductuslab-case-chain.html',
   'ductuslab-airway.html', 'ductuslab-cathlab.html', 'ductuslab-lapchole.html',
   'ductuslab-neurosurgery.html', 'ductuslab-usg-access.html', 'ductuslab-pharma.html', 'ductuslab-endo.html', 'ductuslab-perio.html', 'ductuslab-omfs.html', 'ductuslab-vpt.html', 'ductuslab-ortho.html',
   'acil/index.html', 'ekg/index.html', 'eko/index.html', 'fnd/index.html',
@@ -115,11 +115,11 @@ async function run(){
     process.stdout.write(`  ${g1&&g4&&g5?'OK ':'!! '}${page}  err:${rec.pageerrors.length} con:${rec.consoleErrors.length} ext:${rec.externalAssets.length} ovf:${rec.overflow.length} truth:${rec.truthLeak.length} self:${rec.selfTest&&rec.selfTest.hook===false?'—':(rec.selfTest&&rec.selfTest.pass?'PASS':'FAIL')}\n`);
   }
 
-  // Gate 7: Portal kart erişilebilirliği (index.html modal) — 16 kart, LAP rozeti temiz, FRM'e dek kaydırılabilir
+  // Gate 7: Portal kart erişilebilirliği (ductussim.html modal) — 16 kart, LAP rozeti temiz, FRM'e dek kaydırılabilir
   var portalCheck={pass:false};
   try{ var pctx=await browser.newContext({viewport:{width:1366,height:768}}); var ppg=await pctx.newPage();
     await ppg.route('**/*',route=>{ var u=route.request().url(); if(/fonts\.googleapis\.com|cdnjs|jsdelivr|gstatic|unpkg/.test(u))return route.fulfill({status:200,body:'',contentType:'text/javascript'}); return route.continue(); });
-    await ppg.goto(`${base}/index.html`,{waitUntil:'load',timeout:30000}); await ppg.waitForTimeout(1200);
+    await ppg.goto(`${base}/ductussim.html`,{waitUntil:'load',timeout:30000}); await ppg.waitForTimeout(1200);
     var pc=await ppg.evaluate(()=>{ var m=document.getElementById('portalModal'); if(m)m.classList.remove('hidden');
       var cards=document.querySelectorAll('#pgrid .pcard'); var sc=document.querySelector('.portal-scroll');
       var lap=[].slice.call(cards).filter(function(c){return (c.dataset.s||'').indexOf('lap')===0;})[0];
@@ -134,7 +134,7 @@ async function run(){
   }catch(e){ portalCheck={pass:false,error:String(e).slice(0,100)}; }
 
   // Gate 3: link integrity (portallar + vaka zinciri) — link kaynağın dizinine göre çözülür
-  const linkSources=['index.html','ductuslab-suite.html','ductuslab-case-chain.html'];
+  const linkSources=['index.html','ductusplay.html','ductussim.html','ductuslab-suite.html','ductuslab-case-chain.html'];
   const broken=[]; const checked=new Set(); let skipped=0;
   for(const src of linkSources){ const srcDir=dirname(src); for(const lnk of extractLinks(src)){ const key=src+'|'+lnk; if(checked.has(key))continue; checked.add(key);
     const resolved=normalize(join(ROOT, srcDir, lnk)); // kök dışına çıkan ../ linkleri modül-içi geri bağlantıdır (alt dizinden doğru çözülür) → atla
@@ -144,7 +144,7 @@ async function run(){
 
 
   // Gate 8: Mobile Phone Viewport & Ergonomics Audit — Dalga 1 (8 sayfa × 3 telefon ekranı, hasTouch+isMobile)
-  const M8=['index.html','ductuslab-suite.html','ductuslab-case-chain.html','acil/index.html','ekg/index.html','ventilator/index.html','ductuslab-pharma.html','sft/index.html','ductuslab-emg.html','ductuslab-usg-access.html','ductuslab-lapchole.html','ductuslab-airway.html','eko/index.html','ductuslab-cathlab.html','ductuslab-neurosurgery.html','ks/index.html','fnd/index.html','oto/index.html','nro/index.html','ductuslab-endo.html','ductuslab-perio.html','ductuslab-omfs.html','ductuslab-vpt.html','ductuslab-ortho.html','ductuslab-usg-atlas.html'];
+  const M8=['ductussim.html','ductuslab-suite.html','ductuslab-case-chain.html','acil/index.html','ekg/index.html','ventilator/index.html','ductuslab-pharma.html','sft/index.html','ductuslab-emg.html','ductuslab-usg-access.html','ductuslab-lapchole.html','ductuslab-airway.html','eko/index.html','ductuslab-cathlab.html','ductuslab-neurosurgery.html','ks/index.html','fnd/index.html','oto/index.html','nro/index.html','ductuslab-endo.html','ductuslab-perio.html','ductuslab-omfs.html','ductuslab-vpt.html','ductuslab-ortho.html','ductuslab-usg-atlas.html'];
   const PHONES=[{n:'390x844',w:390,h:844},{n:'360x800',w:360,h:800},{n:'844x390',w:844,h:390}];
   const gate8=[];
   const probe8=()=>{ const de=document.documentElement, iw=innerWidth, ih=innerHeight;
@@ -186,7 +186,7 @@ async function run(){
           await pg.evaluate(()=>DuctusSuite.toggleJury()); await pg.waitForTimeout(450); const jw=await pg.evaluate(()=>{const j=document.getElementById('jury').getBoundingClientRect();return [Math.round(j.width),innerWidth];}); rec.detail.jury=jw; if(Math.abs(jw[0]-jw[1])>2) rec.fails.push('jüri tam genişlik değil '+jw);
           await pg.evaluate(()=>{ DuctusSuite.toggleJury(); document.body.classList.add('dm-menu'); }); await pg.waitForTimeout(350); const mn=await pg.evaluate(()=>{const r=document.querySelector('.navwrap').getBoundingClientRect();return [Math.round(r.left),Math.round(r.width)];}); rec.detail.menu=mn; if(mn[0]<-2||mn[1]<200) rec.fails.push('çekmece menü açılmıyor '+mn);
           critSeen=true; }
-        if(page==='index.html'){ await pg.evaluate(()=>{window.togglePortalModal&&window.togglePortalModal();}); await pg.waitForTimeout(500); const pp=await pg.evaluate(()=>({sw:document.documentElement.scrollWidth,iw:innerWidth,cards:document.querySelectorAll('#pgrid .pcard').length,pillsScroll:getComputedStyle(document.getElementById('portalPills')).overflowX,box:(()=>{const r=document.querySelector('.modal-box').getBoundingClientRect();return [Math.round(r.width),Math.round(r.height)];})(),fs:[...document.querySelectorAll('#portalSearch')].map(e=>parseFloat(getComputedStyle(e).fontSize))})); rec.detail.portal=pp;
+        if(page==='ductussim.html'){ await pg.evaluate(()=>{window.togglePortalModal&&window.togglePortalModal();}); await pg.waitForTimeout(500); const pp=await pg.evaluate(()=>({sw:document.documentElement.scrollWidth,iw:innerWidth,cards:document.querySelectorAll('#pgrid .pcard').length,pillsScroll:getComputedStyle(document.getElementById('portalPills')).overflowX,box:(()=>{const r=document.querySelector('.modal-box').getBoundingClientRect();return [Math.round(r.width),Math.round(r.height)];})(),fs:[...document.querySelectorAll('#portalSearch')].map(e=>parseFloat(getComputedStyle(e).fontSize))})); rec.detail.portal=pp;
           if(pp.sw>pp.iw) rec.fails.push('portal yatay taşma'); if(pp.cards!==23) rec.fails.push('portal kart '+pp.cards); if(!/auto|scroll/.test(pp.pillsScroll)) rec.fails.push('kategori hapları kaymıyor'); if(pp.fs[0]<16) rec.fails.push('portal arama <16px');
           await pg.evaluate(()=>window.togglePortalModal()); await pg.waitForTimeout(250); }
         // (a) yatay taşma, (b) kanvas, (c) font + kritik aksiyon + dokunma hedefi

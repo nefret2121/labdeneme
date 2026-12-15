@@ -811,7 +811,7 @@ function reportChain(score,n){ try{ if(!window.__chainS)return; window.__chainS.
 function bindUI(){
   [].forEach.call($('caseSeg').children,function(b){ b.onclick=function(){ loadCase(+b.dataset.case); }; });
   [].forEach.call($('levelSeg').children,function(b){ b.onclick=function(){ [].forEach.call($('levelSeg').children,function(x){x.classList.remove('on');}); b.classList.add('on'); ENG.level=b.dataset.lvl; loadCase(ENG.caseIdx); }; });
-  $('homeBtn').onclick=function(){ if(inSuite())window.parent.DuctusSuite.openPortal(); else location.href='index.html'; };
+  $('homeBtn').onclick=function(){ if(inSuite())window.parent.DuctusSuite.openPortal(); else location.href='ductussim.html#moduller'; };
   $('declareBtn').onclick=evaluate;
   $('dbgClose').onclick=function(){ $('debriefModal').style.display='none'; };
   if($('blClose'))$('blClose').onclick=function(){ $('bailoutModal').style.display='none'; };

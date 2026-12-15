@@ -680,7 +680,7 @@ window.AW={ setCase:function(n){ loadCase(n); }, case:function(){ return ENG.cas
   phys:function(){ return {spo2:+ENG.spo2.toFixed(1),eto2:Math.round(ENG.eto2),etco2:Math.round(ENG.etco2),hr:Math.round(ENG.hr),map:getMAP(),block:ENG.blockState,ettLoc:ENG.ettLoc}; },
   _eng:ENG };
 (function(){ var qs=new URLSearchParams(location.search); if(qs.get('chain')!=='1')return; var cs=+(qs.get('case')||0); if(cs){ setTimeout(function(){ try{ loadCase(cs); window.__chainCase=cs; }catch(e){} },80); } })();
-$('homeBtn').onclick=function(){ location.href='index.html'; };
+$('homeBtn').onclick=function(){ location.href='ductussim.html#moduller'; };
 $('soundBtn').onclick=function(){ ENG.soundOn=!ENG.soundOn; $('soundBtn').textContent=ENG.soundOn?'🔊 Ses':'🔇 Ses'; };
 $('juryBtn').onclick=openJury;
 [].forEach.call($('lvlSeg').children,function(b){ b.onclick=function(){ ENG.level=b.dataset.lvl; [].forEach.call($('lvlSeg').children,function(x){x.classList.toggle('on',x===b);}); $('teachNote').textContent=(ENG.level==='resident')?ENG.cas.teach:'Muayene → pre-O2 → indüksiyon → paralizi → laringoskopi → tüp doğrulama.'; }; });

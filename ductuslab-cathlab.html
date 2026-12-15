@@ -294,7 +294,7 @@ const V = (x,y,z)=>new THREE.Vector3(x,y,z);
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const rad=d=>d*Math.PI/180, lerp=(a,b,t)=>a+(b-a)*t;
 const toast=(m)=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.tm);toast.tm=setTimeout(()=>t.classList.remove('show'),2400);};
-window.goHome = () => { window.location.href='index.html'; };
+window.goHome = () => { window.location.href='ductussim.html#moduller'; };
 
 // =====================================================================
 //  C-KOLU (XA POSITIONER) — LPS hasta koordinatları (x:sol, y:posterior, z:superior)

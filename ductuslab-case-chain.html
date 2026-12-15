@@ -850,7 +850,7 @@ function updateSelStatus(){ var el=$('selStatus'); if(!el)return;
 }
 window.pickChain=function(k){ boot(k,CC.variant,CC.level); }; window.showSelector=showSelector;
 function toast(msg,kind){ var host=$('toastHost'); var t=document.createElement('div'); t.className='toast'+(kind?' '+kind:''); t.textContent=msg; host.innerHTML=''; host.appendChild(t); setTimeout(function(){ t.style.opacity='0'; t.style.transition='.4s'; setTimeout(function(){ if(t.parentNode)t.remove(); },420); },3400); }
-$('switchBtn').onclick=showSelector; $('homeBtn').onclick=function(){ location.href='index.html'; };
+$('switchBtn').onclick=showSelector; $('homeBtn').onclick=function(){ location.href='ductussim.html#moduller'; };
 [].forEach.call($('lvlSeg').children,function(b){ b.onclick=function(){ CC.level=b.dataset.lvl; [].forEach.call($('lvlSeg').children,function(x){x.classList.toggle('on',x===b);}); }; });
 var simClockT=Date.now(); function tick(){ var s=Math.floor((Date.now()-simClockT)/1000); $('simClock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); requestAnimationFrame(tick); }
 

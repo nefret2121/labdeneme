@@ -768,7 +768,7 @@ function bindUI(){
   var ms=$('mgSel'); MG.forEach(function(m){ var o=document.createElement('option'); o.value=m[0]; o.textContent=m[1]; ms.appendChild(o); });
   [].forEach.call($('levelSeg').children,function(b){ b.onclick=function(){ [].forEach.call($('levelSeg').children,function(x){x.classList.remove('on');}); b.classList.add('on'); ENG.level=b.dataset.lvl; }; });
   $('examToggle').onclick=function(){ ENG.examMode=!ENG.examMode; this.classList.toggle('on',ENG.examMode); loadCase(ENG.idx); toast(ENG.examMode?'Gizli vaka modu açık.':'Sınav modu kapalı.'); };
-  $('homeBtn').onclick=function(){ location.href='../index.html'; };
+  $('homeBtn').onclick=function(){ location.href='../ductussim.html#moduller'; };
   // traction
   function setTr(v,b){ ENG.traction=v; ['trUB','trDB','trNone'].forEach(function(id){$(id).classList.toggle('on',$(id)===b);}); tractionFeedback(); }
   $('trUB').onclick=function(){ setTr('up-back',this); }; $('trDB').onclick=function(){ setTr('down-back',this); }; $('trNone').onclick=function(){ setTr('none',this); };

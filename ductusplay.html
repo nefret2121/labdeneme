@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DuctusPlay · Yakında</title>
+<meta name="description" content="DuctusPlay: TUS konularına özel kısa eğitim oyunları. Hazırlık aşamasında.">
+<style>
+  :root{ --bg-0:#040812; --ink:#e4e9f1; --ink-2:#a6b1c2; --ink-3:#6c7889; --play:#d9a441; --line:rgba(160,180,205,.16);
+    --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; min-height:100vh; background:radial-gradient(900px 560px at 30% -10%, #1d1708 0%, var(--bg-0) 62%) fixed, var(--bg-0); color:var(--ink); font-family:var(--sans); -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:880px; margin:0 auto; padding:22px clamp(16px,4vw,40px) 48px; }
+  .top{ display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .back{ color:var(--ink-2); text-decoration:none; font-size:15px; border:1px solid var(--line); border-radius:12px; padding:11px 15px; min-height:44px; display:inline-flex; align-items:center; }
+  .back:hover{ color:var(--ink); border-color:rgba(217,164,65,.6); }
+  .pill{ font-family:var(--mono); font-size:12px; letter-spacing:1.2px; color:#f0c672; border:1px solid rgba(217,164,65,.5); border-radius:999px; padding:5px 11px; }
+  h1{ font-size:clamp(40px,8vw,76px); letter-spacing:-1.6px; line-height:1; margin:44px 0 12px; font-weight:750; }
+  h1 i{ font-style:normal; color:var(--play); }
+  .lead{ font-size:clamp(17px,2.2vw,20px); color:var(--ink-2); line-height:1.55; max-width:56ch; margin:0 0 30px; }
+  .cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:0 0 30px; }
+  .card{ border:1px solid var(--line); border-radius:16px; padding:16px; background:rgba(255,255,255,.025); }
+  .card h2{ font-size:16px; margin:0 0 6px; }
+  .card p{ margin:0; color:var(--ink-2); font-size:14.5px; line-height:1.5; }
+  .note{ border-left:3px solid var(--play); padding:4px 0 4px 14px; color:var(--ink-2); font-size:15px; line-height:1.55; margin:0 0 28px; }
+  .go{ display:inline-flex; align-items:center; gap:10px; min-height:48px; padding:12px 20px; border-radius:14px; font-weight:650; font-size:16px; text-decoration:none; color:#061019; background:linear-gradient(180deg,#86b6d8,#5b90b6); }
+  @media (max-width:720px){ .cards{ grid-template-columns:1fr; } h1{ margin-top:30px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="index.html">← DuctusLab</a>
+    <span class="pill">YAKINDA</span>
+  </div>
+  <h1>Ductus<i>Play</i></h1>
+  <p class="lead">TUS konularına özel, birkaç dakikada biten eğitim oyunları. Amaç ezber değil: çıkmış soruların ölçtüğü beceriyi oynayarak kazanmak ve daha önce görmediğin soruyu çözebilmek.</p>
+
+  <div class="cards">
+    <div class="card"><h2>Konuya özel</h2><p>Her oyun tek bir konuya ve o konunun sınavda ölçtüğü beceriye odaklanır.</p></div>
+    <div class="card"><h2>Kısa turlar</h2><p>Ders arasında açıp bitirebileceğin uzunlukta.</p></div>
+    <div class="card"><h2>Simülatörle birlikte</h2><p>DuctusSim'de hasta başında karar verirsin; DuctusPlay'de aynı konuyu hızlı tekrar edersin.</p></div>
+  </div>
+
+  <p class="note">DuctusPlay şu an hazırlık aşamasında; henüz oynanabilir bir oyun yok. İlk oyunlar hazır olduğunda bu sayfada açılacak.</p>
+
+  <a class="go" href="ductussim.html#moduller">Şimdilik DuctusSim'e git →</a>
+</div>
+</body>
+</html>

@@ -585,7 +585,7 @@ function bindUI(){
   var ms=$('mgSel'); MG.forEach(function(x){ var o=document.createElement('option');o.value=x[0];o.textContent=x[1];ms.appendChild(o); });
   [].forEach.call($('levelSeg').children,function(b){ b.onclick=function(){ [].forEach.call($('levelSeg').children,function(x){x.classList.remove('on');}); b.classList.add('on'); ENG.level=b.dataset.lvl; }; });
   $('examToggle').onclick=function(){ ENG.examMode=!ENG.examMode; this.classList.toggle('on',ENG.examMode); loadCase(ENG.idx); };
-  $('homeBtn').onclick=function(){ location.href='../index.html'; };
+  $('homeBtn').onclick=function(){ location.href='../ductussim.html#moduller'; };
   $('eyeR').onclick=function(){ ENG.cas.eye='R'; loadCase(ENG.idx); }; $('eyeL').onclick=function(){ ENG.cas.eye='L'; loadCase(ENG.idx); };
   $('diopter').oninput=function(){ ENG.diopter=+this.value; $('dioVal').textContent=(+this.value).toFixed(1)+' D'; };
   $('light').oninput=function(){ ENG.light=+this.value; };

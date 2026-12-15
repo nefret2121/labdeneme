@@ -1122,7 +1122,7 @@ function bindUI(){
   // sound
   $('soundToggle').onclick=function(){ soundOn=!soundOn; this.classList.toggle('on',soundOn); this.textContent=soundOn?'🔈 Ses':'🔇 Ses'; if(soundOn&&ac()&&AC.resume)AC.resume(); };
   // home
-  $('homeBtn').onclick=function(){ if(window.parent&&window.parent!==window){ try{ window.parent.postMessage({ductus:true,type:'go-home'},'*'); }catch(e){} } location.href='../index.html'; };
+  $('homeBtn').onclick=function(){ if(window.parent&&window.parent!==window){ try{ window.parent.postMessage({ductus:true,type:'go-home'},'*'); }catch(e){} } location.href='../ductussim.html#moduller'; };
   // lux
   $('luxSlider').oninput=function(){ ENG.roomLux=+this.value; $('luxVal').textContent=this.value+' lx'; if(+this.value<=60 && !loggedDark()) logMan('dark','Karanlık oda ('+this.value+' lx) — anizokori ışık/karanlık farkı değerlendirildi'); if(+this.value>=400 && !hasMan('bright')) logMan('bright','Parlak ışık ('+this.value+' lx)'); };
   // penlight

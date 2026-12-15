@@ -563,7 +563,7 @@ window.__selfTest=function(){ var checks=[],ok=function(n,c){checks.push({n:n,ok
 /* ========================= BAŞLAT ========================= */
 [].forEach.call($('benchtabs').children,function(b){ b.onclick=function(){ setBench(+b.dataset.bench); }; });
 [].forEach.call($('modeSeg').children,function(b){ b.onclick=function(){ setMode(b.dataset.mode); }; });
-$('homeBtn').onclick=function(){ location.href='index.html'; };
+$('homeBtn').onclick=function(){ location.href='ductussim.html#moduller'; };
 window.addEventListener('resize',function(){ draw(); });
 loadCase(1);
 /* Case Chain senkronu: ?chain=1&case=<id> → doğrudan ilgili farmakoloji vakası/tezgâhı */

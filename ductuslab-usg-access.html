@@ -1013,7 +1013,7 @@ function bindUI(){
   [].forEach.call($('profSeg').children,function(b){ b.onclick=function(){ loadProfile(b.dataset.prof); }; });
   [].forEach.call($('levelSeg').children,function(b){ b.onclick=function(){ [].forEach.call($('levelSeg').children,function(x){x.classList.remove('on');}); b.classList.add('on'); ENG.level=b.dataset.lvl; loadProfile(ENG.prof); }; });
   $('examToggle').onclick=function(){ ENG.examMode=!ENG.examMode; this.classList.toggle('on',ENG.examMode); loadProfile(ENG.prof); };
-  $('homeBtn').onclick=function(){ if(inSuite())window.parent.DuctusSuite.openPortal(); else location.href='index.html'; };
+  $('homeBtn').onclick=function(){ if(inSuite())window.parent.DuctusSuite.openPortal(); else location.href='ductussim.html#moduller'; };
   $('declareBtn').onclick=evaluate;
   // canvas pointer: aktif kontrol prob ise probu kaydır; iğne ise giriş/açı
   var sc=$('usg');
