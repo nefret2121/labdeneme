@@ -47,6 +47,13 @@
   .tile{ fill:rgba(217,164,65,.10); stroke:rgba(217,164,65,.55); stroke-width:1.4; animation:float 6s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
   .tile.b{ animation-delay:-2s; fill:rgba(196,86,95,.10); stroke:rgba(196,86,95,.55); } .tile.c{ animation-delay:-4s; }
   @keyframes float{ 0%,100%{ transform:translateY(0) rotate(0deg); } 50%{ transform:translateY(-10px) rotate(3deg); } }
+  .med{ display:flex; align-items:center; justify-content:space-between; gap:14px 22px; flex-wrap:wrap; margin:0 clamp(16px,4vw,44px) 16px; padding:16px clamp(16px,2.2vw,24px); border-radius:18px; text-decoration:none; color:inherit; border:1px solid rgba(90,159,127,.45); background:linear-gradient(90deg, rgba(90,159,127,.14), rgba(111,163,200,.08)); transition:border-color .25s ease, transform .25s ease; }
+  .med:hover,.med:focus-visible{ border-color:rgba(120,200,160,.9); transform:translateY(-2px); outline:none; }
+  .med .mt{ font-size:18px; font-weight:700; } .med .mt b{ color:#8fd3b0; font-weight:700; }
+  .med .ms{ color:var(--ink-2); font-size:14.5px; margin-top:3px; line-height:1.45; }
+  .med .mg{ flex:none; min-height:44px; display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:12px; font-weight:650; font-size:15px; color:#06140d; background:linear-gradient(180deg,#9bdcba,#63ad88); }
+  .brandlink{ color:var(--ink-2); text-decoration:none; font-size:13px; border-bottom:1px dotted rgba(166,177,194,.5); padding:6px 0; }
+  .brandlink:hover{ color:var(--ink); }
   .more{ display:flex; flex-wrap:wrap; gap:8px 18px; padding:0 clamp(16px,4vw,44px) 22px; color:var(--ink-3); font-size:14px; }
   .more a{ color:var(--ink-2); text-decoration:none; border-bottom:1px dotted rgba(166,177,194,.5); padding:6px 0; }
   .more a:hover{ color:var(--ink); }
@@ -57,7 +64,7 @@
 <body>
 <header>
   <div class="brand">Ductus<b>Lab</b></div>
-  <div class="tag">TUS · DUS · klinik beceri</div>
+  <a class="brandlink" href="https://ductusmed.com" target="_blank" rel="noopener">Bir DuctusMed ürünü · ductusmed.com ↗</a>
 </header>
 <h1>Nereden başlamak istersin?</h1>
 <p class="sub">Simülatörlerde gerçek hasta başında gibi karar ver; oyunlarda konuyu kısa turlarla pekiştir.</p>
@@ -93,6 +100,11 @@
     <span class="cta">Tanıtıma bak <span>→</span></span>
   </a>
 </main>
+
+<a class="med" id="medAd" href="https://ductusmed.com" target="_blank" rel="noopener" aria-label="DuctusMed — TUS ve DUS hazırlık platformu, yeni sekmede açılır">
+  <div><div class="mt">Ductus<b>Med</b> · TUS &amp; DUS hazırlık</div><div class="ms">DuctusLab, DuctusMed'in simülasyon laboratuvarıdır. Uzman eğitmenlerle dersler için DuctusMed'e göz at.</div></div>
+  <span class="mg">ductusmed.com ↗</span>
+</a>
 
 <nav class="more" aria-label="Kısa yollar">
   <span>Doğrudan git:</span>
